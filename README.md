@@ -1,5 +1,7 @@
 # api-layer-unified
 
+> **Where this fits:** It is a standalone experiment from Aug 2026 (no shared code or database with `gcr-api-clean` or the NEXT GENT box), not wired into Jarvis, Paperclip, the phone or receipts; its value to NEXT GENT today is the patterns it collected.
+
 The one API for this platform. Standalone — no shared code, no shared
 database, and no dependency of any kind on any other CultureReset repo.
 Everything a caller needs is issued by this service or by your own Supabase
@@ -116,3 +118,7 @@ flips it to `connected` is provider-specific and needs your Composio API
 keys), and the concrete logic inside any given app (booking/SMS/reviews are
 catalog entries here, not implemented features — this layer is the
 platform, not the feature code).
+
+## Extracted patterns (`lib/extracted/`)
+
+Since the last README update, `lib/extracted/` holds 14 backend patterns pulled from other CultureReset repos, one file each, with a header naming the source and a test proving it works: signed OAuth state, webhook signature checks, an AES-256-GCM credential vault, an identifier whitelist, a transactional outbox, per-seat grants, provider slots, an AI provider router, tokenized scoped links, an audit log, an external API client, a CSV parser, an agent memory store and a fail-closed config helper. Most are not wired into `server.js` yet; [`lib/extracted/README.md`](lib/extracted/README.md) gives each one's status.
